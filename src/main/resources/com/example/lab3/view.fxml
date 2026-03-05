@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lab3.Controller">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox alignment="CENTER" spacing="15">
+        <Label text="Фильтр:" />
+        <ComboBox fx:id="filterBox" onAction="#onFilterChanged" />
+
+        <Label text="Эффект:" />
+        <ComboBox fx:id="effectBox" />
+
+        <ToggleButton fx:id="autoPlayButton" text="▶ Автопросмотр" onAction="#toggleAutoPlay" style="-fx-base: #e0e0e0;"/>
+    </HBox>
+
+    <Label fx:id="counterLabel" text="0 из 0" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+    <StackPane style="-fx-background-color: #222222;" prefHeight="400" prefWidth="600">
+        <ImageView fx:id="imageView" fitHeight="380" fitWidth="580" preserveRatio="true" />
+    </StackPane>
+
+    <HBox alignment="CENTER" spacing="20">
+        <Button text="&lt;&lt;" onAction="#showFirst" style="-fx-font-weight: bold;"/>
+        <Button text="&lt; Назад" onAction="#showPrev" />
+        <Button text="Вперед &gt;" onAction="#showNext" />
+        <Button text="&gt;&gt;" onAction="#showLast" style="-fx-font-weight: bold;"/>
+    </HBox>
+
+    <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" style="-fx-text-fill: gray;"/>
+</VBox>
